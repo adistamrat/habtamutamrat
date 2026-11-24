@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Photo coming soon">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3FB"/><stop offset="1" stop-color="#C4DCF1"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<circle cx="300" cy="235" r="92" fill="#fff" opacity=".9"/>
+<path d="M120 600c0-110 80-190 180-190s180 80 180 190z" fill="#fff" opacity=".9"/>
+<g fill="#0369A1" opacity=".18"><circle cx="300" cy="235" r="92"/><path d="M120 600c0-110 80-190 180-190s180 80 180 190z"/></g>
+</svg>

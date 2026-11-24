@@ -1,0 +1,899 @@
+/* ==========================================================================
+   CLINICAL LIGHT SYSTEM CONFIGURATIONS & RESETS
+   ========================================================================== */
+:root {
+    --primary-medical-blue: #0284c7;    /* Deep corporate trust blue */
+    --primary-hover-blue: #0369a1;
+    --secondary-teal: #0d9488;          /* Sterile clinical accent surgical teal */
+    --clinical-dark-text: #1e293b;     /* High contrast slate text for readability */
+    --clinical-body-gray: #64748b;     /* Soft secondary description gray */
+    --sterile-bg-white: #ffffff;
+    --sterile-bg-soft: #f8fafc;        /* Soft gray for background alternating grids */
+    --alert-emergency-red: #dc2626;    /* Red for instant focus emergency tags */
+    --border-light: #e2e8f0;
+    --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 10px 15px -3px rgba(15, 23, 42, 0.04), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--sterile-bg-white);
+    color: var(--clinical-dark-text);
+    width: 100%;
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    display: block;
+}
+
+/* ==========================================================================
+   TOP EMERGENCY NOTIFICATION BANNER
+   ========================================================================== */
+.emergency-top-banner {
+    background-color: var(--alert-emergency-red);
+    color: #ffffff;
+    padding: 10px 20px;
+    font-size: clamp(12px, 1.2vw, 14.5px);
+    font-weight: 500;
+    position: relative;
+    z-index: 1100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.emergency-banner-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.emergency-phone-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.emergency-phone-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR HEADER (STERILE DESIGN)
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-subtle);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo h1 a {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-medical-blue);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    font-size: 12px;
+    color: var(--clinical-body-gray);
+    font-weight: 500;
+}
+
+.nav-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--clinical-dark-text);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+    position: relative;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: var(--primary-medical-blue);
+}
+
+/* Language Selection System Style Rules */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--border-light);
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--clinical-body-gray);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 2px 4px;
+    transition: color 0.2s ease;
+}
+
+.lang-btn.active, .lang-btn:hover {
+    color: var(--primary-medical-blue);
+}
+
+/* ==========================================================================
+   CONVERSION-OPTIMIZED SPLIT HERO SECTION
+   ========================================================================== */
+.hero-split-section {
+    background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%); /* Clean light medical hue transition */
+    padding: 70px 20px;
+    min-height: calc(80vh - 40px);
+    display: flex;
+    align-items: center;
+}
+
+.hero-split-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-left-billing {
+    text-align: left;
+}
+
+.badge-headline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(2, 132, 199, 0.08);
+    color: var(--primary-medical-blue);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-left-billing h1 {
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero-left-billing p {
+    font-size: clamp(15px, 1.2vw, 17px);
+    color: var(--clinical-body-gray);
+    margin-bottom: 30px;
+}
+
+.hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+/* Accessible High Contrast Buttons Rules */
+.btn-primary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--primary-medical-blue);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.2);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary-cta:hover {
+    background-color: var(--primary-hover-blue);
+}
+
+.btn-secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--sterile-bg-white);
+    color: var(--alert-emergency-red);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 6px;
+    border: 2px solid var(--alert-emergency-red);
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary-cta:hover {
+    background-color: rgba(220, 38, 38, 0.04);
+}
+
+/* Quick Identity Metric Dashboard Rows */
+.hero-trust-matrix {
+    display: flex;
+    gap: 30px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 25px;
+}
+
+.matrix-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.matrix-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-medical-blue);
+}
+
+.matrix-txt {
+    font-size: 13px;
+    color: var(--clinical-body-gray);
+    font-weight: 500;
+}
+
+/* Right Profile Framework Visual Components */
+.hero-right-visual {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.clinic-hero-frame {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+}
+
+.clinic-hero-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    object-fit: cover;
+    border: 4px solid var(--sterile-bg-white);
+}
+
+.visual-floating-badge {
+    position: absolute;
+    bottom: 20px;
+    left: -20px;
+    background: var(--sterile-bg-white);
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 4px solid var(--secondary-teal);
+}
+
+.visual-floating-badge i {
+    color: var(--secondary-teal);
+    font-size: 22px;
+}
+
+.visual-floating-badge h4 {
+    font-size: 14px;
+    color: var(--clinical-dark-text);
+    font-weight: 600;
+}
+
+.visual-floating-badge p {
+    font-size: 12px;
+    color: var(--clinical-body-gray);
+}
+
+/* ==========================================================================
+   SECTION CONTROLLERS & SHARED UI GRIDS
+   ========================================================================== */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header-centered {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-medical-blue);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-header-centered h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.title-divider {
+    width: 50px;
+    height: 3px;
+    background-color: var(--secondary-teal);
+    margin: 12px auto 0 auto;
+    border-radius: 2px;
+}
+
+.title-divider.left-aligned {
+    margin: 12px 0 0 0;
+}
+
+/* ==========================================================================
+   ABOUT & BIO BLOCKS
+   ========================================================================== */
+.clinic-intro-block {
+    padding: 80px 0;
+    background-color: var(--sterile-bg-white);
+}
+
+.intro-grid-layout {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.main-intro {
+    font-size: 18px;
+    color: var(--clinical-dark-text);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.dr-highlight {
+    color: var(--primary-medical-blue);
+    font-weight: 600;
+}
+
+.clinical-bullet-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.bullet-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--clinical-body-gray);
+    font-weight: 500;
+}
+
+.bullet-entry i {
+    color: var(--secondary-teal);
+}
+
+/* ==========================================================================
+   RESTRICTION: STABLE MATURE SERVICE CARDS (ACCESSIBLE GRID)
+   ========================================================================== */
+.clinical-specialties-section {
+    padding: 80px 0;
+    background-color: var(--sterile-bg-soft);
+}
+
+.medical-services-clean-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.clean-service-card {
+    background-color: var(--sterile-bg-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-subtle);
+    border: 1px solid var(--border-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clean-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+}
+
+.service-card-image {
+    height: 200px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-card-body {
+    padding: 24px;
+}
+
+.service-card-body h3 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.service-card-body p {
+    font-size: 14.5px;
+    color: var(--clinical-body-gray);
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.service-inline-link {
+    color: var(--primary-medical-blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.service-inline-link:hover {
+    color: var(--primary-hover-blue);
+}
+
+.center-action-btn-row {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-view-all-services {
+    display: inline-block;
+    background-color: transparent;
+    border: 2px solid var(--primary-medical-blue);
+    color: var(--primary-medical-blue);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-view-all-services:hover {
+    background-color: var(--primary-medical-blue);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   ADVANCED CLINICAL IMAGE SYSTEM BLOCK
+   ========================================================================== */
+.clinical-tech-block {
+    padding: 80px 0;
+    background-color: var(--sterile-bg-white);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.tech-split-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+
+.tech-text-left p {
+    color: var(--clinical-body-gray);
+    margin-bottom: 24px;
+}
+
+.tech-specs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spec-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.spec-row i {
+    color: var(--primary-medical-blue);
+}
+
+.clean-tech-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-subtle);
+}
+
+/* ==========================================================================
+   INSURANCE GRID PLATFORM
+   ========================================================================== */
+.insurance-partners-section {
+    padding: 50px 0;
+    background-color: var(--sterile-bg-soft);
+    border-bottom: 1px solid var(--border-light);
+    text-align: center;
+}
+
+.insurance-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--clinical-body-gray);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.insurance-logos-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.insurance-box {
+    background: var(--sterile-bg-white);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #475569;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-subtle);
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   SEO OPTIMIZED RESTRUCTURABLE FAQ ACCORDION
+   ========================================================================== */
+.clinical-faq-section {
+    padding: 80px 0;
+    background-color: var(--sterile-bg-white);
+}
+
+.faq-accordion-container {
+    max-width: 750px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item-row {
+    background: var(--sterile-bg-soft);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.faq-item-row summary {
+    padding: 18px 24px;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    font-size: 15.5px;
+}
+
+.faq-item-row summary:focus-visible {
+    outline: 2px solid var(--primary-medical-blue);
+}
+
+.faq-item-row p {
+    padding: 0 24px 18px 24px;
+    color: var(--clinical-body-gray);
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   RESPONSIVE CLEAN HOSPITALS FOOTER ARCHITECTURE
+   ========================================================================== */
+.footer {
+    background-color: #0f172a; /* Deep slate professional gray footprint */
+    color: #f8fafc;
+    padding: 80px 0 30px 0;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+.footer-brand-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.footer-col p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.footer-social-row {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--primary-medical-blue);
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-links-list, .footer-contact-details {
+    list-style: none;
+}
+
+.footer-links-list li {
+    margin-bottom: 12px;
+}
+
+.footer-links-list li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.footer-links-list li a:hover {
+    color: var(--primary-medical-blue);
+}
+
+.footer-contact-details li {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact-details li i {
+    color: var(--primary-medical-blue);
+}
+
+.footer-map-container {
+    width: 100%;
+    height: 150px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.footer-bottom-ribbon {
+    max-width: 1200px;
+    margin: 60px auto 0 auto;
+    padding: 24px 20px 0 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.mantera-brand {
+    color: var(--primary-medical-blue);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   MOBILE DEVICE VIEWPORT OVERRIDES (RESPONSIVENESS FIRST)
+   ========================================================================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 3px;
+    background-color: var(--clinical-dark-text);
+    border-radius: 2px;
+}
+
+@media screen and (max-width: 868px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 115px; /* Offset to compensate execution metrics height */
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 115px);
+        background-color: var(--sterile-bg-white);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: left 0.3s ease;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .hero-trust-matrix {
+        justify-content: space-between;
+    }
+}
+
+/* Accessibility: Safe configurations for sensitive processing hardware */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================================================
+   LAUNCH FIXES (added): mobile action bar, legal links, focus, scroll state
+   ========================================================================== */
+.legal-links { text-align: center; font-size: 12px; margin-top: 10px; opacity: .85; }
+.legal-links a { color: inherit; text-decoration: underline; margin: 0 6px; }
+a:focus-visible, button:focus-visible, .hamburger:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #0284c7; outline-offset: 2px;
+}
+.mobile-action-bar { display: none; }
+@media screen and (max-width: 768px) {
+    body { padding-bottom: 64px; }
+    .mobile-action-bar {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
+        background: #ffffff; border-top: 1px solid #e2e8f0;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px;
+        box-shadow: 0 -6px 18px rgba(15, 23, 42, .08);
+    }
+    .mobile-action-bar a {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 6px; border-radius: 8px; text-decoration: none;
+        font: 600 14px/1 'Poppins', sans-serif; color: #fff;
+    }
+    .mobile-action-bar .mab-call { background: #dc2626; }
+    .mobile-action-bar .mab-wa { background: #1ea952; }
+    .mobile-action-bar .mab-book { background: #0284c7; }
+}
+
+/* ==========================================================================
+   HEADER FIX (Home): the header stays pinned at the top on every screen size.
+   Sticky must be on the <header> wrapper; on the inner .navbar it cannot work
+   because the wrapper is only as tall as the navbar.
+   ========================================================================== */
+header { position: sticky; top: 0; z-index: 1100; }
+.navbar { position: relative; top: auto; }
+
+@media screen and (max-width: 868px) {
+    .lang-switch { display: none; }
+    /* Menu drops down directly under the header, left aligned, like the Staff page */
+    .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0; width: auto;
+        height: auto; max-height: calc(100vh - 100px); overflow-y: auto;
+        display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+        gap: 0; list-style: none; padding: 8px 24px 16px;
+        background: #ffffff; border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, .08);
+        visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none;
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+    .nav-links.active { left: 0; visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
+    .nav-links li { width: 100%; }
+    .nav-links li a { display: block; padding: 14px 0; font-size: 16px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+}
+.navbar { background-color: #ffffff; }

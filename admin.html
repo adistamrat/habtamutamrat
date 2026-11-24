@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Staff dashboard | Dr. Habtamu Hospital</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="top">
+        <div class="brand"><img src="images/logo.webp" alt="" width="40" height="40"><div><strong>Dr. Habtamu Hospital</strong><span>Staff dashboard</span></div></div>
+        <div class="top-actions" id="topActions" hidden>
+            <span class="updated" id="updated"></span>
+            <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
+            <button class="btn ghost" id="csvBtn" type="button">Export CSV</button>
+            <button class="btn" id="logoutBtn" type="button">Log out</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card login" id="loginCard" hidden>
+            <h1>Staff login</h1>
+            <p class="muted">For hospital staff only. Patient information is private.</p>
+            <form id="loginForm" autocomplete="on">
+                <label for="pw">Password</label>
+                <input id="pw" type="password" autocomplete="current-password" required>
+                <p class="msg err" id="loginMsg" role="alert" hidden></p>
+                <button class="btn primary" type="submit">Log in</button>
+            </form>
+        </section>
+
+        <section id="dash" hidden>
+            <div class="stats" id="stats"></div>
+            <div class="filters">
+                <div class="tabs" role="tablist" aria-label="Request type">
+                    <button type="button" role="tab" data-type="" aria-selected="true">All</button>
+                    <button type="button" role="tab" data-type="appointment" aria-selected="false">Appointments</button>
+                    <button type="button" role="tab" data-type="message" aria-selected="false">Messages</button>
+                </div>
+                <label class="sr" for="statusFilter">Status</label>
+                <select id="statusFilter"><option value="">Every status</option><option value="new">New</option><option value="contacted">Contacted</option><option value="confirmed">Confirmed</option><option value="cancelled">Cancelled</option><option value="completed">Completed</option></select>
+                <label class="sr" for="search">Search</label>
+                <input id="search" type="search" placeholder="Search name, phone or reference">
+            </div>
+            <p class="muted" id="empty" hidden>No requests match.</p>
+            <div id="list" class="list"></div>
+        </section>
+        <p class="msg err" id="fatal" role="alert" hidden></p>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>
