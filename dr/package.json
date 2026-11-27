@@ -1,0 +1,14 @@
+{
+  "name": "dr-habtamu-hospital-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hospital website with a Netlify Functions back end (appointment requests, messages, staff dashboard).",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

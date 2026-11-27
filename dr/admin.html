@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Staff dashboard | Dr. Habtamu Hospital</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="top">
+        <div class="brand"><img src="images/logo.webp" alt="" width="40" height="40"><div><strong>Dr. Habtamu Hospital</strong><span>Staff dashboard</span></div></div>
+        <div class="top-actions" id="topActions" hidden>
+            <span class="updated" id="who"></span>
+            <button class="btn" id="logoutBtn" type="button">Log out</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card login" id="loginCard" hidden>
+            <h1>Staff login</h1>
+            <p class="muted">For hospital staff only. Patient information is private.</p>
+            <form id="loginForm" autocomplete="on">
+                <label for="un">Username</label>
+                <input id="un" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                <label for="pw">Password</label>
+                <input id="pw" type="password" autocomplete="current-password" required>
+                <p class="msg err" id="loginMsg" role="alert" hidden></p>
+                <button class="btn primary" type="submit">Log in</button>
+            </form>
+        </section>
+
+        <section class="card login" id="mustChange" hidden>
+            <h1>Choose a new password</h1>
+            <p class="muted">You signed in with a temporary password. Please set your own before continuing.</p>
+            <form id="mustForm" autocomplete="off">
+                <label for="mc-cur">Temporary password</label><input id="mc-cur" type="password" autocomplete="current-password" required>
+                <label for="mc-new">New password (at least 10 characters)</label><input id="mc-new" type="password" autocomplete="new-password" minlength="10" required>
+                <p class="msg err" id="mcMsg" role="alert" hidden></p>
+                <button class="btn primary" type="submit">Save and continue</button>
+            </form>
+        </section>
+
+        <div id="app" hidden>
+            <nav class="mainnav" id="nav" aria-label="Sections"></nav>
+            <div id="view"></div>
+        </div>
+        <p class="msg err" id="fatal" role="alert" hidden></p>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>

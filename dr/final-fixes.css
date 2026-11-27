@@ -1,0 +1,78 @@
+/* ==========================================================================
+   FINAL FIXES (loaded last on every page)
+   1. Header colour: a little darker than the page body, on all pages.
+   2. Photos and illustrations sit nicely in their frames.
+   3. Profile links, second phone number, small layout details.
+   ========================================================================== */
+:root { --header-bg: #E4ECF5; --header-line: #C9D7E6; }
+
+/* ---- 1. header colour (all pages) ---- */
+.navbar,
+.staff-directory-body .navbar {
+    background: var(--header-bg) !important;
+    background-color: var(--header-bg) !important;
+    border-bottom: 1px solid var(--header-line) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 1px 0 rgba(18, 52, 90, .05) !important;
+}
+.nav-links li a.active, .nav-links li a:hover { color: #0369A1; }
+
+/* phone menu uses the same colour as the header so they read as one piece */
+.nav-links.active,
+.staff-directory-body .nav-links.active { background: var(--header-bg) !important; border-bottom: 1px solid var(--header-line) !important; }
+.nav-links.active li a, .staff-directory-body .nav-links.active li a { border-bottom-color: #D3DFEB !important; }
+@media screen and (max-width: 868px) { .nav-links { background: var(--header-bg); } }
+
+/* the language switch does nothing yet (no Amharic version), so it is hidden for now */
+.lang-switch { display: none !important; }
+
+/* ---- 2. images ---- */
+.clinic-hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.doctor-clean-portrait, .leader-portrait-img { width: 100%; object-fit: cover; object-position: 50% 14%; }
+.service-card-image { overflow: hidden; background: #EAF3FB; }
+.service-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clean-tech-image { width: 100%; height: auto; object-fit: cover; border-radius: 12px; }
+
+/* ---- 3. extras ---- */
+.profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.profile-links a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid #CBD8E6; border-radius: 999px; background: #fff; color: #0369A1; font-size: 13px; font-weight: 600; text-decoration: none; }
+.profile-links a:hover { background: #0369A1; color: #fff; border-color: #0369A1; }
+.second-number { margin-top: 12px; color: #CBD5E1; font-size: 14px; }
+.second-number a { color: #fff; font-weight: 700; }
+.timeline-source { text-align: center; margin-top: 20px; font-size: 14px; }
+.footer-contact-details a { color: inherit; text-decoration: none; }
+.footer-contact-details a:hover { text-decoration: underline; }
+.insurance-box { text-decoration: none; }
+a.insurance-box { color: #0369A1; font-weight: 600; }
+
+/* logo is no longer an <h1> (each page has one real h1); same look as before */
+.logo .logo-title { margin: 0; }
+.logo .logo-title a { font-size: 26px; font-weight: 700; color: var(--primary-medical-blue, #0284c7); text-decoration: none; letter-spacing: .5px; }
+
+/* ---- brand logo (header + footer) ---- */
+.logo { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; }
+.logo .brand-mark { display: block; flex-shrink: 0; line-height: 0; }
+.brand-logo { width: 52px; height: 52px; object-fit: contain; display: block; }
+.logo-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.footer-logo { width: 64px; height: 64px; object-fit: contain; display: block; margin-bottom: 12px; }
+@media screen and (max-width: 480px) { .brand-logo { width: 44px; height: 44px; } }
+
+/* ---- consent checkbox + reference number ---- */
+.consent-label { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; cursor: pointer; color: #334155; }
+.consent-label input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: #0284c7; }
+.consent-block { margin-top: 6px; }
+.request-ref { display: inline-block; padding: 4px 12px; background: #E4ECF5; border-radius: 8px; font-weight: 700; letter-spacing: 1px; color: #12345A; }
+.notice-draft { background: #FFFAEB; border: 1px solid #F5D690; border-left: 4px solid #E8A317; padding: 12px 16px; border-radius: 8px; font-size: 14px; }
+
+/* ---- booking calendar slots + SMS block ---- */
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 6px 0; }
+.slot-btn { padding: 10px 6px; border: 1.5px solid #CBD5E1; border-radius: 10px; background: #fff; font: 600 14px/1 inherit; color: #12345A; cursor: pointer; }
+.slot-btn:hover { border-color: #0284c7; }
+.slot-btn.on { background: #0284c7; border-color: #0284c7; color: #fff; }
+.slot-msg { font-size: 13px; color: #64748B; margin: 6px 0 0; }
+.sms-block { margin-top: 10px; padding-top: 14px; border-top: 1px dashed #CBD5E1; }
+.sms-block select { margin-top: 6px; }
+
+/* The HTML "hidden" attribute must win over component display rules (used by the booking calendar). */
+[hidden] { display: none !important; }

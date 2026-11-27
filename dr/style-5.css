@@ -1,0 +1,234 @@
+/* ==========================================================================
+   1. GLOBAL SYSTEM TOKENS & RESET
+   ========================================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Poppins', sans-serif; 
+    color: #0f172a; 
+    line-height: 1.6; 
+    background-color: #f8fafc; 
+}
+
+:root {
+    --blue-base: #0284c7;
+    --blue-hover: #0369a1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-gray: #e2e8f0;
+    --emergency-red: #dc2626;
+    --whatsapp-green: #25d366;
+}
+
+.clinical-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ==========================================================================
+   2. NAVIGATION & HEADER
+   ========================================================================== */
+.navbar { 
+    background: rgba(255, 255, 255, 0.95); 
+    height: 75px; 
+    display: flex; 
+    align-items: center; 
+    border-bottom: 1px solid var(--border-gray); 
+    position: sticky; top: 0; z-index: 1000; 
+}
+
+.nav-flex-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 700; letter-spacing: 0.5px; }
+
+/* ==========================================================================
+   3. OPERATIONAL BUTTONS & CTAs
+   ========================================================================== */
+.btn-primary-action { 
+    background: var(--blue-base); color: white; padding: 10px 24px; 
+    border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; 
+}
+.btn-emergency-call { 
+    background: var(--emergency-red); color: white; padding: 15px 30px; 
+    border-radius: 6px; font-weight: 700; display: inline-block; text-decoration: none; 
+}
+.btn-whatsapp { 
+    background: var(--whatsapp-green); color: white; padding: 10px 16px; 
+    border-radius: 6px; text-decoration: none; font-size: 14px; display: inline-block; 
+}
+
+/* ==========================================================================
+   4. TRIAGE & CONTACT COMPONENTS
+   ========================================================================== */
+.triage-hero { background: var(--text-main); color: white; padding: 80px 0; }
+.emergency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+.contact-matrix { margin-top: -50px; }
+.matrix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.matrix-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+/* ==========================================================================
+   5. UTILITY FORM LOGIC
+   ========================================================================== */
+.triage-form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.triage-form input, select, textarea { 
+    padding: 12px; border: 1px solid var(--border-gray); border-radius: 6px; font-family: inherit; 
+}
+.triage-form textarea { height: 120px; resize: none; }
+
+/* ==========================================================================
+   6. RESPONSIVE MATRIX
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .emergency-grid, .matrix-grid { grid-template-columns: 1fr; }
+    .triage-hero { text-align: center; }
+    .matrix-card { margin-bottom: 10px; }
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.clinical-footer { background: #0f172a; color: #94a3b8; padding: 60px 0; font-size: 14px; }
+/* Footer Container */
+.clinical-footer { 
+    background: #0f172a; 
+    color: #94a3b8; 
+    padding: 60px 0 20px 0; 
+    margin-top: 60px; 
+    border-top: 4px solid var(--blue-base);
+}
+
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 40px; 
+}
+
+.footer-col h3 { 
+    color: #ffffff; 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    margin-bottom: 20px; 
+}
+
+.footer-col p { font-size: 13.5px; margin-bottom: 12px; }
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; font-size: 14px; }
+.footer-col ul li a { color: #94a3b8; text-decoration: none; }
+.footer-col ul li a:hover { color: var(--blue-base); }
+
+.fed-badge { 
+    display: inline-block; 
+    background: rgba(255,255,255,0.05); 
+    padding: 4px 10px; 
+    font-size: 11px; 
+    color: var(--blue-base); 
+    border-radius: 4px; 
+}
+
+.map-link { 
+    display: inline-block; 
+    margin-top: 10px; 
+    color: var(--blue-base); 
+    font-weight: 600; 
+    text-decoration: none; 
+    font-size: 14px; 
+}
+
+.footer-bottom { 
+    text-align: center; 
+    margin-top: 50px; 
+    padding-top: 20px; 
+    border-top: 1px solid #1e293b; 
+    font-size: 12px; 
+}
+
+/* Responsive adjustment for footer */
+@media screen and (max-width: 768px) {
+    .footer-grid { gap: 30px; }
+    .footer-col { text-align: center; }
+}
+
+/* ---------- Navigation (links + mobile drawer) ---------- */
+.logo a { color: inherit; text-decoration: none; }
+.navbar nav { display: flex; align-items: center; gap: 20px; }
+.nav-links { display: flex; list-style: none; gap: 24px; }
+.nav-links li a { text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--text-muted); }
+.nav-links li a:hover, .nav-links li a.active-page-link { color: var(--blue-base); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: 0; padding: 8px; }
+.hamburger span { width: 24px; height: 2px; background: var(--text-main); border-radius: 2px; }
+@media screen and (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-cta { display: none; }
+    .nav-links { display: none; }
+    .nav-links.active {
+        display: flex; flex-direction: column; gap: 0;
+        position: absolute; top: 100%; left: 0; right: 0; background: #fff;
+        padding: 8px 24px 16px; border-bottom: 1px solid var(--border-gray);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, .08);
+    }
+    .nav-links.active li a { display: block; padding: 13px 0; font-size: 16px; border-bottom: 1px solid #f1f5f9; }
+}
+
+/* ---------- Contact page ---------- */
+.matrix-card h3, .matrix-card-small h3 { margin-bottom: 8px; }
+.matrix-card-small { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.matrix-card p, .matrix-card-small p { color: var(--text-muted); margin-bottom: 14px; font-size: 14.5px; }
+.matrix-card a:not(.btn-whatsapp), .matrix-card-small a { color: var(--blue-base); font-weight: 600; word-break: break-word; }
+.emergency-support-cards ul { list-style: none; display: grid; gap: 12px; }
+.clinical-pre-title { display: block; color: #fca5a5; font-weight: 600; margin-bottom: 8px; }
+.triage-hero h1 { margin-bottom: 12px; line-height: 1.2; }
+.triage-hero p { color: #cbd5e1; margin-bottom: 24px; }
+.triage-form-section, .location-triage { padding: 60px 0 0; }
+.triage-form label { font-weight: 600; font-size: 14px; }
+.triage-form input, .triage-form select, .triage-form textarea { width: 100%; }
+.privacy-note { font-size: 12.5px; color: var(--text-muted); }
+.triage-form button { border: 0; cursor: pointer; padding: 14px 24px; font-family: inherit; }
+.form-status { padding: 12px 14px; border-radius: 6px; font-size: 14px; }
+.form-status.ok { background: #dcfce7; color: #166534; }
+.form-status.err { background: #fee2e2; color: #991b1b; }
+.location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.arrival-list { list-style: none; margin: 14px 0 18px; display: grid; gap: 8px; }
+.btn-secondary-link { color: var(--blue-base); font-weight: 600; text-decoration: none; }
+.map-placeholder iframe { width: 100%; height: 320px; border: 0; border-radius: 8px; }
+.visually-hidden { position: absolute; left: -9999px; }
+@media screen and (max-width: 768px) { .location-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Legal / thank-you / 404 pages ---------- */
+.legal-page { padding: 60px 0 0; }
+.legal-page h1 { margin-bottom: 8px; }
+.legal-page h2 { margin: 28px 0 8px; font-size: 20px; }
+.legal-page p, .legal-page li { color: var(--text-muted); margin-bottom: 10px; }
+.legal-page ul { padding-left: 22px; }
+.legal-updated { font-size: 13px; }
+.center-page { text-align: center; padding: 100px 0 40px; }
+.center-page h1 { font-size: 56px; margin-bottom: 8px; }
+.center-page p { color: var(--text-muted); margin-bottom: 24px; }
+
+/* ==========================================================================
+   LAUNCH FIXES (added): mobile action bar, legal links, focus, scroll state
+   ========================================================================== */
+.legal-links { text-align: center; font-size: 12px; margin-top: 10px; opacity: .85; }
+.legal-links a { color: inherit; text-decoration: underline; margin: 0 6px; }
+a:focus-visible, button:focus-visible, .hamburger:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #0284c7; outline-offset: 2px;
+}
+.mobile-action-bar { display: none; }
+@media screen and (max-width: 768px) {
+    body { padding-bottom: 64px; }
+    .mobile-action-bar {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
+        background: #ffffff; border-top: 1px solid #e2e8f0;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px;
+        box-shadow: 0 -6px 18px rgba(15, 23, 42, .08);
+    }
+    .mobile-action-bar a {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 6px; border-radius: 8px; text-decoration: none;
+        font: 600 14px/1 'Poppins', sans-serif; color: #fff;
+    }
+    .mobile-action-bar .mab-call { background: #dc2626; }
+    .mobile-action-bar .mab-wa { background: #1ea952; }
+    .mobile-action-bar .mab-book { background: #0284c7; }
+}
+
+/* Header container must span the full bar so logo sits left and menu sits right */
+.navbar .clinical-container { width: 100%; }

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Consultation | Dr. Habtamu Hospital</title>
+    <meta name="description" content="Request an orthopedic, trauma or rehabilitation consultation at Dr. Habtamu Hospital in Hossana. Our team will call you to confirm.">
+    <link rel="canonical" href="https://dr-habtam.netlify.app/appointment">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0284c7">
+    <meta property="og:title" content="Request a Consultation | Dr. Habtamu Hospital">
+    <meta property="og:description" content="Request an orthopedic, trauma or rehabilitation consultation at Dr. Habtamu Hospital in Hossana. Our team will call you to confirm.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dr-habtam.netlify.app/appointment">
+    <meta property="og:image" content="https://dr-habtam.netlify.app/preview.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style-3.css">
+    <link rel="stylesheet" href="final-fixes.css">
+</head>
+<body class="staff-directory-body target-appointment-layout">
+
+    <header class="navbar">
+        <div class="clinical-container nav-flex-container">
+            <div class="logo"><a class="brand-mark" href="index.html" tabindex="-1" aria-hidden="true"><img class="brand-logo" src="images/logo.webp" alt="" width="52" height="52" decoding="async"></a><div class="logo-text">
+                <span class="logo-main">DR. HABTAMU</span>
+                <span class="logo-sub">HOSPITAL</span>
+            </div></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="doctors.html">Our Staff</a></li>
+                    <li><a href="appointment.html" class="active-page-link">Appointments</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="appointment-intake-page">
+        
+        <section class="appointment-hero-section">
+            <div class="clinical-container">
+                <span class="clinical-pre-title">Secure Medical Scheduling</span>
+                <h1>Consultation Intake Portal</h1>
+                <p class="clinical-lead-text">Please provide your operational details below. For immediate bone fracture, acute dislocations, or open wounds, bypass this system entirely and contact our 24/7 Trauma line directly.</p>
+                
+                <div class="urgent-trauma-banner">
+                    <p><i class="fa-solid fa-triangle-exclamation"></i> <strong>Is this an acute injury?</strong> Call our Emergency Desk at <strong><a href="tel:+251912243888">+251 912 243 888</a></strong> for immediate surgical dispatch.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="intake-workspace-section">
+            <div class="clinical-container execution-split-grid">
+                
+                <div class="primary-form-task-column">
+                    <form id="medicalIntakeForm" class="guided-intake-form" name="appointment" method="POST" action="/api/appointments" autocomplete="on" novalidate>
+                        <p class="visually-hidden" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                        
+                        <div class="form-progress-indicator-bar">
+                            <div class="progress-step-node active" data-step="1">
+                                <span class="node-idx">1</span>
+                                <span class="node-lbl">Patient</span>
+                            </div>
+                            <div class="progress-step-line"></div>
+                            <div class="progress-step-node" data-step="2">
+                                <span class="node-idx">2</span>
+                                <span class="node-lbl">Routing</span>
+                            </div>
+                            <div class="progress-step-line"></div>
+                            <div class="progress-step-node" data-step="3">
+                                <span class="node-idx">3</span>
+                                <span class="node-lbl">Logistics</span>
+                            </div>
+                        </div>
+
+                        <fieldset class="form-intake-fieldset dynamic-fieldset active" id="step1Fields">
+                            <legend class="intake-legend">Patient Coordinates</legend>
+                            
+                            <div class="input-element-block">
+                                <label for="patientName" class="element-label">Full Patient Name <span class="req-star">*</span></label>
+                                <input type="text" id="patientName" name="patientName" class="intake-text-input" placeholder="e.g., Almaz Tesfaye" required>
+                                <span class="inline-error-msg"><i class="fa-solid fa-circle-exclamation"></i> Please supply full legal name for medical records verification.</span>
+                            </div>
+
+                            <div class="input-element-block">
+                                <label for="patientPhone" class="element-label">Mobile Telephone Number <span class="req-star">*</span></label>
+                                <div class="phone-input-prefix-frame">
+                                    <span class="eth-country-prefix">+251</span>
+                                    <input type="tel" id="patientPhone" name="patientPhone" class="intake-text-input phone-field" placeholder="911234567" inputmode="numeric" pattern="[79][0-9]{8}" maxlength="16" title="9 digits, starting with 9 or 7 (for example 911234567)" required>
+                                </div>
+                                <span class="inline-error-msg"><i class="fa-solid fa-circle-exclamation"></i> Provide valid Ethiopian mobile number for booking SMS alerts.</span>
+                            </div>
+
+                            <div class="input-element-block">
+                                <label for="patientEmail" class="element-label">Email Address <span class="opt-tag">(Optional)</span></label>
+                                <input type="email" id="patientEmail" name="patientEmail" class="intake-text-input" placeholder="name@domain.com">
+                            </div>
+
+                            <div class="fieldset-navigation-row">
+                                <button type="button" class="btn-intake-nav next-trigger-btn" onclick="switchIntakeStep(2)">Proceed to Department Routing <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="form-intake-fieldset dynamic-fieldset" id="step2Fields">
+                            <legend class="intake-legend">Clinical Allocation</legend>
+                            
+                            <div class="input-element-block">
+                                <label for="clinicalDepartment" class="element-label">Target Medical Department <span class="req-star">*</span></label>
+                                <select id="clinicalDepartment" name="clinicalDepartment" class="intake-select-input" required onchange="evaluateConditionalLogic(this.value)">
+                                    <option value="" disabled selected>Select specific clinical branch...</option>
+                                    <option value="orthopedics">Orthopedic Surgery & Joint Arthroplasty</option>
+                                    <option value="trauma">Trauma & Emergency Fracture Management</option>
+                                    <option value="rehab">Physical Medicine & Rehabilitation</option>
+                                </select>
+                            </div>
+
+                            <div id="smartConditionalContainer" class="smart-conditional-injection-zone text-hidden">
+                                </div>
+
+                            <div class="input-element-block">
+                                <label for="targetDoctor" class="element-label">Preferred Specialist <span class="req-star">*</span></label>
+                                <select id="targetDoctor" name="targetDoctor" class="intake-select-input" required>
+                                    <option value="any" selected>First Available Specialist (Recommended for speed)</option>
+                                    <option value="dr-habtamu">Dr. Habtamu Tamrat Derilo (Orthopedic Surgeon)</option>
+                                    <option value="dr-matiyas">Dr. Matiyas Seid (Orthopedic Surgeon)</option>
+                                    <option value="dr-yonatan">Dr. Yonatan Gebre (Physiotherapy &amp; Rehabilitation)</option>
+                                </select>
+                            </div>
+
+                            <div class="fieldset-navigation-row split-nav-buttons">
+                                <button type="button" class="btn-intake-nav back-trigger-btn" onclick="switchIntakeStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button type="button" class="btn-intake-nav next-trigger-btn" onclick="switchIntakeStep(3)">Proceed to Logistics <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="form-intake-fieldset dynamic-fieldset" id="step3Fields">
+                            <legend class="intake-legend">Logistics & Symptoms</legend>
+                            
+                            <div class="input-element-block">
+                                <label for="appointmentDate" class="element-label">Preferred Target Consultation Date <span class="req-star">*</span></label>
+                                <input type="date" id="appointmentDate" name="appointmentDate" class="intake-text-input" min="" required>
+                                <span class="inline-error-msg"><i class="fa-solid fa-circle-exclamation"></i> The hospital will confirm the exact date and time with you.</span>
+                            </div>
+
+                            <div class="input-element-block" id="classicTimeBlock">
+                                <label for="preferredTime" class="element-label">Preferred Daily Time Horizon <span class="req-star">*</span></label>
+                                <select id="preferredTime" name="preferredTime" class="intake-select-input" required>
+                                    <option value="morning" selected>Morning Operational Window (8:00 AM – 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon Operational Window (1:00 PM – 4:00 PM)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-element-block" id="slotBlock" hidden>
+                                <span class="element-label" id="slotLabel">Available times <span class="req-star">*</span></span>
+                                <div id="slotPicker" class="slot-grid" role="radiogroup" aria-labelledby="slotLabel"></div>
+                                <input type="hidden" id="slotTime" name="slotTime" value="">
+                                <p id="slotMsg" class="slot-msg" role="status" aria-live="polite">Choose a date to see the free times. Times use the standard clock (for example 9:00 AM), not Ethiopian time.</p>
+                            </div>
+
+                            <div class="input-element-block">
+                                <label for="patientSymptoms" class="element-label">Brief Clinical Symptom Overview <span class="opt-tag">(Optional)</span></label>
+                                <textarea id="patientSymptoms" name="patientSymptoms" class="intake-textarea" placeholder="Describe pain location, mobility restriction, or duration of condition..."></textarea>
+                            </div>
+
+                            <div class="input-element-block consent-block">
+                                <label class="consent-label"><input type="checkbox" id="consent" name="consent" value="yes" required> <span>I agree that the hospital may use these details to respond to my request, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req-star">*</span></span></label>
+                            </div>
+
+                            <div class="input-element-block sms-block">
+                                <label class="consent-label"><input type="checkbox" id="smsConsent" name="smsConsent" value="yes"> <span>Optional: if the hospital offers text messages, you may text me about this request (confirmation, changes and a reminder).</span></label>
+                                <label for="msgLang" class="element-label">Language for text messages</label>
+                                <select id="msgLang" name="lang" class="intake-select-input"><option value="en">English</option><option value="am">አማርኛ (Amharic)</option></select>
+                            </div>
+
+                            <div class="form-embedded-social-proof">
+                                <p><i class="fa-solid fa-shield-heart"></i> <strong>Institutional Security Standard:</strong> Your details are used only to arrange your consultation. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+                            </div>
+
+                            <div class="fieldset-navigation-row split-nav-buttons">
+                                <button type="button" class="btn-intake-nav back-trigger-btn" onclick="switchIntakeStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button type="submit" class="btn-primary-action submit-intake-action">Send Consultation Request</button>
+                            </div>
+                        </fieldset>
+                    </form>
+
+                    <p id="intakeError" class="inline-error-msg text-hidden" role="alert" style="display:block;margin-top:12px;color:#b91c1c;"></p>
+                    <div id="intakeSuccessState" class="success-confirmation-card text-hidden">
+                        <div class="success-icon-badge"><i class="fa-solid fa-circle-check"></i></div>
+                        <h2>Consultation Request Received</h2>
+                        <div class="success-details-box">
+                            <p><strong>Your reference number:</strong> <span id="requestRef" class="request-ref"></span></p>
+                            <p><strong>What happens next:</strong> Your request has been saved. It is <strong>not a confirmed appointment yet</strong>. The hospital will contact you on the phone number you gave to confirm a date and time.</p>
+                        </div>
+                        <p class="success-reminder-footer">If your problem is urgent, do not wait: call <a href="tel:+251912243888">+251 912 243 888</a> or <a href="tel:+251965571046">+251 965 571 046</a>. Please bring earlier scans, reports and your medicines to your visit.</p>
+                    </div>
+                </div>
+
+                <aside class="secondary-trust-support-column">
+                    
+                    <div class="sidebar-trust-card primary-promise-panel">
+                        <h3>Our Support Promise</h3>
+                        <p>Our dedicated administration is committed to guiding you safely through every milestone of your orthopedic or rehabilitative recovery track.</p>
+                    </div>
+
+                    <div class="sidebar-trust-card timeline-card">
+                        <h3>What Happens Next?</h3>
+                        <ul class="process-timeline-list">
+                            <li>
+                                <div class="timeline-indicator active">1</div>
+                                <div class="timeline-content">
+                                    <h5>Secure Intake Mapping</h5>
+                                    <p>Your demographic credentials and selected medical branch selections are parsed through safe institutional logs.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="timeline-indicator">2</div>
+                                <div class="timeline-content">
+                                    <h5>Clinical Review Check</h5>
+                                    <p>Our scheduling team reviews each request and checks doctor availability.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="timeline-indicator">3</div>
+                                <div class="timeline-content">
+                                    <h5>Confirmation</h5>
+                                    <p>The hospital contacts you to confirm the date and time. Your request is not a confirmed appointment until then.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-trust-card checklist-card">
+                        <h3>Consultation Checklist</h3>
+                        <ul class="intake-checklist-elements">
+                            <li><i class="fa-solid fa-circle-chevron-right"></i> Historical diagnostic prints, X-Rays, or MRI discs</li>
+                            <li><i class="fa-solid fa-circle-chevron-right"></i> Official personal Identification documents</li>
+                            <li><i class="fa-solid fa-circle-chevron-right"></i> Prior physician referral slips (if active)</li>
+                        </ul>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+        <section class="institutional-affiliations-ribbon">
+            <div class="clinical-container">
+                <h5>Professional Background</h5>
+                <div class="affiliations-grayscale-flex">
+                    <span class="affiliation-item"><i class="fa-solid fa-globe"></i> COSECSA Surgical Fellowship (FCS-ECSA)</span>
+                    <span class="affiliation-item"><i class="fa-solid fa-graduation-cap"></i> Hossana University: Orthopedic Surgery Training</span>
+                    <span class="affiliation-item"><i class="fa-solid fa-building-columns"></i> Wachemo University: Assistant Professor</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="clinical-footer">
+        <div class="clinical-container footer-grid-layout">
+            <div class="footer-col-brand">
+                <img class="footer-logo" src="images/logo.webp" alt="Dr. Habtamu Hospital logo" width="64" height="64" loading="lazy" decoding="async">
+                <div class="footer-brand-title">DR. HABTAMU HOSPITAL</div>
+                <p>Providing advanced reconstructive orthopedics, emergency musculoskeletal stabilization, and specialized trauma care in Hossana, Ethiopia.</p>
+                <span class="fed-badge">FMOH Licensed Facility</span>
+            </div>
+            <div class="footer-col-links">
+                <h3>Medical Departments</h3>
+                <ul class="footer-links-list">
+                    <li><a href="services.html">Joint Arthroplasty</a></li>
+                    <li><a href="services.html">Spinal Decompression</a></li>
+                    <li><a href="services.html">Musculoskeletal Trauma</a></li>
+                    <li><a href="services.html">Physical Medicine</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-links">
+                <h3>Operating Hours</h3>
+                <ul class="footer-contact-details">
+                    <li>Outpatient: Mon - Fri (8AM - 5PM)</li>
+                    <li>Inpatient Admission: 24 Hours</li>
+                    <li>Emergency Trauma Unit: Emergency Open 24/7</li>
+                </ul>
+            </div>
+            <div class="footer-col-map">
+                <h3>Facility Location</h3>
+                <div class="footer-static-map-wrapper">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hossana%2C+Ethiopia" target="_blank" rel="noopener">
+                        <div class="static-map-placeholder">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Open in Google Maps Location</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-ribbon">
+            <p>© 2026 Dr. Habtamu Hospital. All Rights Reserved. Institutional Infrastructure by <a href="https://adisalem.netlify.app/"><span class="mantera-brand">Mantera</span></a>.</p>
+        </div>
+        <p class="legal-links"><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></p>
+</footer>
+
+    <script defer src="script.js"></script>
+    <script>
+        function switchIntakeStep(stepTarget) {
+            // Validate the step the patient is leaving before moving forward
+            const activeSet = document.querySelector('.dynamic-fieldset.active');
+            if (activeSet && stepTarget > Number(activeSet.id.replace(/\D/g, ''))) {
+                const bad = Array.from(activeSet.querySelectorAll('input, select, textarea')).find(el => !el.checkValidity());
+                if (bad) { bad.reportValidity(); return; }
+            }
+            // Basic UI component navigation control
+            document.querySelectorAll('.dynamic-fieldset').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.progress-step-node').forEach(el => el.classList.remove('active'));
+            
+            if (stepTarget === 1) {
+                document.getElementById('step1Fields').classList.add('active');
+                document.querySelector('.progress-step-node[data-step="1"]').classList.add('active');
+            } else if (stepTarget === 2) {
+                document.getElementById('step2Fields').classList.add('active');
+                document.querySelector('.progress-step-node[data-step="1"]').classList.add('active');
+                document.querySelector('.progress-step-node[data-step="2"]').classList.add('active');
+            } else if (stepTarget === 3) {
+                document.getElementById('step3Fields').classList.add('active');
+                document.querySelector('.progress-step-node[data-step="1"]').classList.add('active');
+                document.querySelector('.progress-step-node[data-step="2"]').classList.add('active');
+                document.querySelector('.progress-step-node[data-step="3"]').classList.add('active');
+            }
+        }
+
+        function evaluateConditionalLogic(selectedValue) {
+            const container = document.getElementById('smartConditionalContainer');
+            container.classList.remove('text-hidden');
+            
+            if (selectedValue === 'trauma') {
+                container.innerHTML = `
+                    <div class="conditional-alert-box status-alert-red">
+                        <h5><i class="fa-solid fa-circle-exclamation"></i> Critical Assessment Alert</h5>
+                        <p>If the patient has an open compounding fracture, deep vascular trauma, or severe crushing injury, please bypass this form entirely. Immediate triage is available via our ambulance coordination bay.</p>
+                    </div>`;
+            } else if (selectedValue === 'rehab') {
+                container.innerHTML = `
+                    <div class="conditional-alert-box status-alert-blue">
+                        <h5><i class="fa-solid fa-person-walking-with-cane"></i> Mobility Profile Filter</h5>
+                        <p>Our rehabilitation wing treats post-operative gait limitations and spinal tracking metrics. Please state your baseline duration of condition in the step 3 synthesis log below.</p>
+                    </div>`;
+            } else if (selectedValue === 'orthopedics') {
+                container.innerHTML = `
+                    <div class="conditional-alert-box status-alert-blue">
+                        <h5><i class="fa-solid fa-hospital-user"></i> Elective Arthroplasty Notice</h5>
+                        <p>For joint replacement consultations or structural column decompression reviews, please remember to carry physical copies of previous X-Rays or MRI disc records to the clinic.</p>
+                    </div>`;
+            } else {
+                container.classList.add('text-hidden');
+                container.innerHTML = '';
+            }
+        }
+
+        // Earliest bookable date = today (replaces a hard-coded past date)
+        (function setMinDate() {
+            const d = new Date();
+            const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            document.getElementById('appointmentDate').min = iso;
+        })();
+
+        // Phone: keep digits only, drop a leading 0 or 251
+        document.getElementById('patientPhone').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').replace(/^(251|0)/, '').slice(0, 9);
+        });
+
+        // Pre-select the specialist when arriving from the Staff page (?doctor=dr-habtamu)
+        (function preselectDoctor() {
+            const wanted = new URLSearchParams(location.search).get('doctor');
+            const sel = document.getElementById('targetDoctor');
+            if (wanted && Array.from(sel.options).some(o => o.value === wanted)) sel.value = wanted;
+        })();
+
+        // ---- Booking calendar (only when the hospital has switched it on) ----
+        const cal = { on: false, max: 60, busy: 0 };
+        const fmtTime = (t) => { const h = +t.slice(0, 2); return ((h + 11) % 12 + 1) + ':' + t.slice(3) + ' ' + (h < 12 ? 'AM' : 'PM'); };
+        function slotMessage(text) { document.getElementById('slotMsg').textContent = text; }
+        async function loadSlots() {
+            if (!cal.on) return;
+            const date = document.getElementById('appointmentDate').value;
+            const dept = document.getElementById('clinicalDepartment').value;
+            const doc = document.getElementById('targetDoctor').value || 'any';
+            const picker = document.getElementById('slotPicker');
+            document.getElementById('slotTime').value = '';
+            picker.replaceChildren();
+            if (!date || !dept) return slotMessage('Choose a department and a date to see the free times.');
+            const ticket = ++cal.busy; slotMessage('Loading times...');
+            try {
+                const res = await fetch('/api/availability?' + new URLSearchParams({ department: dept, doctor: doc, date }));
+                const out = await res.json(); if (ticket !== cal.busy) return;
+                if (!res.ok || !out.ok) throw new Error();
+                const free = (out.slots || []).filter(s => s.available);
+                if (!free.length) return slotMessage(out.closed ? 'The clinic is not taking bookings on this date. Please choose another date.' : 'No free times on this date. Please choose another date or call us.');
+                slotMessage('Choose a time. Times use the standard clock, not Ethiopian time.');
+                free.forEach(s => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'slot-btn'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.textContent = fmtTime(s.time);
+                    b.addEventListener('click', () => {
+                        picker.querySelectorAll('.slot-btn').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+                        b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+                        document.getElementById('slotTime').value = s.time;
+                    });
+                    picker.appendChild(b);
+                });
+            } catch (e) { slotMessage('We could not load the times. Please try again or call us.'); }
+        }
+        ['appointmentDate', 'clinicalDepartment', 'targetDoctor'].forEach(id => document.getElementById(id).addEventListener('change', loadSlots));
+        (async function initCalendar() {
+            try {
+                const out = await (await fetch('/api/availability')).json();
+                if (!out.ok || !out.enabled) return;                 // classic mode: morning / afternoon
+                cal.on = true; cal.max = out.maxDaysAhead;
+                const t = document.getElementById('preferredTime'); t.required = false; t.disabled = true;
+                document.getElementById('classicTimeBlock').hidden = true; document.getElementById('slotBlock').hidden = false;
+                const d = new Date(Date.now() + cal.max * 86400000);
+                document.getElementById('appointmentDate').max = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                loadSlots();
+            } catch (e) { /* calendar unavailable: keep the simple form */ }
+        })();
+
+        // Real submission to our own server (/api/appointments).
+        // "Received" is shown only after the server confirms the request was SAVED.
+        const formOpenedAt = Date.now();
+        const MESSAGES = {
+            rate_limited: 'Too many requests from this connection. Please call us so we can book you in.',
+            unavailable: 'Our system is temporarily unavailable. Your request was NOT saved. Please try again in a few minutes, or call us.',
+            too_fast: 'That was very fast. Please check your details and try again.',
+            forbidden: 'This request was blocked. Please reload the page and try again.',
+            slot_taken: 'That time was just taken by someone else. Please choose another time.'
+        };
+        document.getElementById('medicalIntakeForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const err = document.getElementById('intakeError');
+            err.classList.add('text-hidden');
+
+            if (!this.checkValidity()) {
+                const bad = this.querySelector(':invalid');
+                const set = bad.closest('.dynamic-fieldset');
+                if (set) switchIntakeStep(Number(set.id.replace(/\D/g, '')));
+                bad.reportValidity();
+                return;
+            }
+            if (cal.on && !document.getElementById('slotTime').value) { err.textContent = 'Please choose a time slot.'; err.classList.remove('text-hidden'); return; }
+            if (this.dataset.busy) return;               // block double submission
+            this.dataset.busy = '1';
+
+            const btn = this.querySelector('.submit-intake-action');
+            const label = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            const data = Object.fromEntries(new FormData(this));
+            data.elapsedMs = Date.now() - formOpenedAt;
+
+            try {
+                const res = await fetch('/api/appointments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const out = await res.json().catch(() => ({}));
+                if (!res.ok || !out.ok) {
+                    const first = out.errors ? Object.values(out.errors)[0] : null;
+                    throw new Error(first || MESSAGES[out.error] || 'We could not send your request. Nothing was saved. Please try again, or call us directly.');
+                }
+                document.getElementById('requestRef').textContent = out.id;
+                this.classList.add('text-hidden');
+                document.getElementById('intakeSuccessState').classList.remove('text-hidden');
+                window.scrollTo({ top: document.querySelector('.appointment-hero-section').offsetTop, behavior: 'smooth' });
+            } catch (ex) {
+                err.textContent = ex.message;
+                err.classList.remove('text-hidden');
+                if (cal.on) loadSlots();
+                btn.disabled = false;
+                btn.textContent = label;
+                delete this.dataset.busy;
+            }
+        });
+    </script>
+
+</body>
+</html>
