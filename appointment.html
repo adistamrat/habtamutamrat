@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request a Consultation | Dr. Habtamu Hospital</title>
-    <meta name="description" content="Request an orthopedic, trauma or rehabilitation consultation at Dr. Habtamu Hospital in Hossana. Our team will call you to confirm.">
+    <title>Request a Consultation | Dr. Habtamu Clinic</title>
+    <meta name="description" content="Request an orthopedic, trauma or rehabilitation consultation at Dr. Habtamu Clinic in Hossana. Our team will call you to confirm.">
     <link rel="canonical" href="https://dr-habtam.netlify.app/appointment">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="theme-color" content="#0284c7">
-    <meta property="og:title" content="Request a Consultation | Dr. Habtamu Hospital">
-    <meta property="og:description" content="Request an orthopedic, trauma or rehabilitation consultation at Dr. Habtamu Hospital in Hossana. Our team will call you to confirm.">
+    <meta property="og:title" content="Request a Consultation | Dr. Habtamu Clinic">
+    <meta property="og:description" content="Request an orthopedic, trauma or rehabilitation consultation at Dr. Habtamu Clinic in Hossana. Our team will call you to confirm.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dr-habtam.netlify.app/appointment">
     <meta property="og:image" content="https://dr-habtam.netlify.app/preview.jpg">
@@ -27,7 +27,7 @@
         <div class="clinical-container nav-flex-container">
             <div class="logo"><a class="brand-mark" href="index.html" tabindex="-1" aria-hidden="true"><img class="brand-logo" src="images/logo.webp" alt="" width="52" height="52" decoding="async"></a><div class="logo-text">
                 <span class="logo-main">DR. HABTAMU</span>
-                <span class="logo-sub">HOSPITAL</span>
+                <span class="logo-sub">CLINIC</span>
             </div></div>
             <nav>
                 <ul class="nav-links">
@@ -151,15 +151,22 @@
                             <div class="input-element-block">
                                 <label for="appointmentDate" class="element-label">Preferred Target Consultation Date <span class="req-star">*</span></label>
                                 <input type="date" id="appointmentDate" name="appointmentDate" class="intake-text-input" min="" required>
-                                <span class="inline-error-msg"><i class="fa-solid fa-circle-exclamation"></i> Standard outpatient slots are closed on weekends. Please pick a weekday.</span>
+                                <span class="inline-error-msg"><i class="fa-solid fa-circle-exclamation"></i> The clinic will confirm the exact date and time with you.</span>
                             </div>
 
-                            <div class="input-element-block">
+                            <div class="input-element-block" id="classicTimeBlock">
                                 <label for="preferredTime" class="element-label">Preferred Daily Time Horizon <span class="req-star">*</span></label>
                                 <select id="preferredTime" name="preferredTime" class="intake-select-input" required>
                                     <option value="morning" selected>Morning Operational Window (8:00 AM – 12:00 PM)</option>
                                     <option value="afternoon">Afternoon Operational Window (1:00 PM – 4:00 PM)</option>
                                 </select>
+                            </div>
+
+                            <div class="input-element-block" id="slotBlock" hidden>
+                                <span class="element-label" id="slotLabel">Available times <span class="req-star">*</span></span>
+                                <div id="slotPicker" class="slot-grid" role="radiogroup" aria-labelledby="slotLabel"></div>
+                                <input type="hidden" id="slotTime" name="slotTime" value="">
+                                <p id="slotMsg" class="slot-msg" role="status" aria-live="polite">Choose a date to see the free times. Times use the standard clock (for example 9:00 AM), not Ethiopian time.</p>
                             </div>
 
                             <div class="input-element-block">
@@ -168,7 +175,13 @@
                             </div>
 
                             <div class="input-element-block consent-block">
-                                <label class="consent-label"><input type="checkbox" id="consent" name="consent" value="yes" required> <span>I agree that the hospital may use these details to respond to my request, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req-star">*</span></span></label>
+                                <label class="consent-label"><input type="checkbox" id="consent" name="consent" value="yes" required> <span>I agree that the clinic may use these details to respond to my request, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req-star">*</span></span></label>
+                            </div>
+
+                            <div class="input-element-block sms-block">
+                                <label class="consent-label"><input type="checkbox" id="smsConsent" name="smsConsent" value="yes"> <span>Optional: if the clinic offers text messages, you may text me about this request (confirmation, changes and a reminder).</span></label>
+                                <label for="msgLang" class="element-label">Language for text messages</label>
+                                <select id="msgLang" name="lang" class="intake-select-input"><option value="en">English</option><option value="am">አማርኛ (Amharic)</option></select>
                             </div>
 
                             <div class="form-embedded-social-proof">
@@ -188,7 +201,7 @@
                         <h2>Consultation Request Received</h2>
                         <div class="success-details-box">
                             <p><strong>Your reference number:</strong> <span id="requestRef" class="request-ref"></span></p>
-                            <p><strong>What happens next:</strong> Your request has been saved. It is <strong>not a confirmed appointment yet</strong>. The hospital will contact you on the phone number you gave to confirm a date and time.</p>
+                            <p><strong>What happens next:</strong> Your request has been saved. It is <strong>not a confirmed appointment yet</strong>. The clinic will contact you on the phone number you gave to confirm a date and time.</p>
                         </div>
                         <p class="success-reminder-footer">If your problem is urgent, do not wait: call <a href="tel:+251912243888">+251 912 243 888</a> or <a href="tel:+251965571046">+251 965 571 046</a>. Please bring earlier scans, reports and your medicines to your visit.</p>
                     </div>
@@ -222,7 +235,7 @@
                                 <div class="timeline-indicator">3</div>
                                 <div class="timeline-content">
                                     <h5>Confirmation</h5>
-                                    <p>The hospital contacts you to confirm the date and time. Your request is not a confirmed appointment until then.</p>
+                                    <p>The clinic contacts you to confirm the date and time. Your request is not a confirmed appointment until then.</p>
                                 </div>
                             </li>
                         </ul>
@@ -258,8 +271,8 @@
     <footer class="clinical-footer">
         <div class="clinical-container footer-grid-layout">
             <div class="footer-col-brand">
-                <img class="footer-logo" src="images/logo.webp" alt="Dr. Habtamu Hospital logo" width="64" height="64" loading="lazy" decoding="async">
-                <div class="footer-brand-title">DR. HABTAMU HOSPITAL</div>
+                <img class="footer-logo" src="images/logo.webp" alt="Dr. Habtamu Clinic logo" width="64" height="64" loading="lazy" decoding="async">
+                <div class="footer-brand-title">DR. HABTAMU CLINIC</div>
                 <p>Providing advanced reconstructive orthopedics, emergency musculoskeletal stabilization, and specialized trauma care in Hossana, Ethiopia.</p>
                 <span class="fed-badge">FMOH Licensed Facility</span>
             </div>
@@ -293,7 +306,7 @@
             </div>
         </div>
         <div class="footer-bottom-ribbon">
-            <p>© 2026 Dr. Habtamu Hospital. All Rights Reserved. Institutional Infrastructure by <span class="mantera-brand">Mantera</span>.</p>
+            <p>© 2026 Dr. Habtamu Clinic. All Rights Reserved. Institutional Infrastructure by <a href="https://adisalem.netlify.app/"><span class="mantera-brand">Mantera</span></a>.</p>
         </div>
         <p class="legal-links"><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></p>
 </footer>
@@ -345,7 +358,7 @@
             } else if (selectedValue === 'orthopedics') {
                 container.innerHTML = `
                     <div class="conditional-alert-box status-alert-blue">
-                        <h5><i class="fa-solid fa-hospital-user"></i> Elective Arthroplasty Notice</h5>
+                        <h5><i class="fa-solid fa-user-doctor"></i> Elective Arthroplasty Notice</h5>
                         <p>For joint replacement consultations or structural column decompression reviews, please remember to carry physical copies of previous X-Rays or MRI disc records to the clinic.</p>
                     </div>`;
             } else {
@@ -373,6 +386,53 @@
             if (wanted && Array.from(sel.options).some(o => o.value === wanted)) sel.value = wanted;
         })();
 
+        // ---- Booking calendar (only when the clinic has switched it on) ----
+        const cal = { on: false, max: 60, busy: 0 };
+        const fmtTime = (t) => { const h = +t.slice(0, 2); return ((h + 11) % 12 + 1) + ':' + t.slice(3) + ' ' + (h < 12 ? 'AM' : 'PM'); };
+        function slotMessage(text) { document.getElementById('slotMsg').textContent = text; }
+        async function loadSlots() {
+            if (!cal.on) return;
+            const date = document.getElementById('appointmentDate').value;
+            const dept = document.getElementById('clinicalDepartment').value;
+            const doc = document.getElementById('targetDoctor').value || 'any';
+            const picker = document.getElementById('slotPicker');
+            document.getElementById('slotTime').value = '';
+            picker.replaceChildren();
+            if (!date || !dept) return slotMessage('Choose a department and a date to see the free times.');
+            const ticket = ++cal.busy; slotMessage('Loading times...');
+            try {
+                const res = await fetch('/api/availability?' + new URLSearchParams({ department: dept, doctor: doc, date }));
+                const out = await res.json(); if (ticket !== cal.busy) return;
+                if (!res.ok || !out.ok) throw new Error();
+                const free = (out.slots || []).filter(s => s.available);
+                if (!free.length) return slotMessage(out.closed ? 'The clinic is not taking bookings on this date. Please choose another date.' : 'No free times on this date. Please choose another date or call us.');
+                slotMessage('Choose a time. Times use the standard clock, not Ethiopian time.');
+                free.forEach(s => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'slot-btn'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.textContent = fmtTime(s.time);
+                    b.addEventListener('click', () => {
+                        picker.querySelectorAll('.slot-btn').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+                        b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+                        document.getElementById('slotTime').value = s.time;
+                    });
+                    picker.appendChild(b);
+                });
+            } catch (e) { slotMessage('We could not load the times. Please try again or call us.'); }
+        }
+        ['appointmentDate', 'clinicalDepartment', 'targetDoctor'].forEach(id => document.getElementById(id).addEventListener('change', loadSlots));
+        (async function initCalendar() {
+            try {
+                const out = await (await fetch('/api/availability')).json();
+                if (!out.ok || !out.enabled) return;                 // classic mode: morning / afternoon
+                cal.on = true; cal.max = out.maxDaysAhead;
+                const t = document.getElementById('preferredTime'); t.required = false; t.disabled = true;
+                document.getElementById('classicTimeBlock').hidden = true; document.getElementById('slotBlock').hidden = false;
+                const d = new Date(Date.now() + cal.max * 86400000);
+                document.getElementById('appointmentDate').max = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                loadSlots();
+            } catch (e) { /* calendar unavailable: keep the simple form */ }
+        })();
+
         // Real submission to our own server (/api/appointments).
         // "Received" is shown only after the server confirms the request was SAVED.
         const formOpenedAt = Date.now();
@@ -380,7 +440,8 @@
             rate_limited: 'Too many requests from this connection. Please call us so we can book you in.',
             unavailable: 'Our system is temporarily unavailable. Your request was NOT saved. Please try again in a few minutes, or call us.',
             too_fast: 'That was very fast. Please check your details and try again.',
-            forbidden: 'This request was blocked. Please reload the page and try again.'
+            forbidden: 'This request was blocked. Please reload the page and try again.',
+            slot_taken: 'That time was just taken by someone else. Please choose another time.'
         };
         document.getElementById('medicalIntakeForm').addEventListener('submit', async function (e) {
             e.preventDefault();
@@ -394,6 +455,7 @@
                 bad.reportValidity();
                 return;
             }
+            if (cal.on && !document.getElementById('slotTime').value) { err.textContent = 'Please choose a time slot.'; err.classList.remove('text-hidden'); return; }
             if (this.dataset.busy) return;               // block double submission
             this.dataset.busy = '1';
 
@@ -423,6 +485,7 @@
             } catch (ex) {
                 err.textContent = ex.message;
                 err.classList.remove('text-hidden');
+                if (cal.on) loadSlots();
                 btn.disabled = false;
                 btn.textContent = label;
                 delete this.dataset.busy;
@@ -430,5 +493,7 @@
         });
     </script>
 
+    <script defer src="i18n-am.js"></script>
+    <script defer src="translate.js"></script>
 </body>
 </html>

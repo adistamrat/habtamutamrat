@@ -3,7 +3,7 @@
 ## What it does
 - The **appointment form** and **contact form** send to our own server (Netlify Functions), which re-checks every field, blocks spam, and **saves** the request.
 - The patient sees "received" **only after the request is saved**, together with a reference number (for example `A-20261117-6BJQ`). If saving fails, the page says so and nothing is promised.
-- Hospital staff open **`/admin.html`**, log in with a password, and see every request: call or WhatsApp the patient, mark it new / contacted / confirmed / cancelled / completed, add private notes, search, export to CSV, or delete.
+- Clinic staff open **`/admin.html`**, log in with a password, and see every request: call or WhatsApp the patient, mark it new / contacted / confirmed / cancelled / completed, add private notes, search, export to CSV, or delete.
 - Optional alerts to **Telegram** and/or **email** when a new request arrives.
 - Optional **automatic deletion** of old requests.
 
@@ -21,8 +21,8 @@ Netlify > Site configuration > Environment variables. See `.env.example` for the
 |---|---|---|
 | `ADMIN_PASSWORD` | yes | Staff dashboard password, at least 10 characters. Use a long phrase. |
 | `SESSION_SECRET` | yes | 32+ random characters. Create one: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `SITE_URL` | recommended | Final site address, for example `https://www.drhabtamuhospital.com` (used in alerts) |
-| `RETENTION_DAYS` | decide | Delete requests older than this many days. Empty or 0 keeps everything. The hospital must decide (then update the Privacy Policy). |
+| `SITE_URL` | recommended | Final site address, for example `https://www.drhabtamuclinic.com` (used in alerts) |
+| `RETENTION_DAYS` | decide | Delete requests older than this many days. Empty or 0 keeps everything. The clinic must decide (then update the Privacy Policy). |
 | `NOTIFY_DETAIL` | optional | `minimal` (default: reference, department, date) or `full` (adds name, phone, reason). `minimal` is more private. |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | optional | Telegram alerts (see 3) |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` | optional | Email alerts (see 4) |
@@ -40,7 +40,7 @@ Until `ADMIN_PASSWORD` and `SESSION_SECRET` are set, the dashboard refuses to op
 ## 4. Email alerts (Resend)
 1. Create a free account at resend.com and make an **API key**.
 2. Set `RESEND_API_KEY`, `NOTIFY_EMAIL_TO` (comma-separated), and leave `NOTIFY_EMAIL_FROM` as is for testing.
-3. With the test sender (`onboarding@resend.dev`), Resend delivers only to the email address you registered with. To send to other addresses, verify the hospital's domain in Resend and set `NOTIFY_EMAIL_FROM` to an address on that domain.
+3. With the test sender (`onboarding@resend.dev`), Resend delivers only to the email address you registered with. To send to other addresses, verify the clinic's domain in Resend and set `NOTIFY_EMAIL_FROM` to an address on that domain.
 
 ## 5. Test after deploying (10 minutes)
 1. Open `/appointment.html`, send a request. You should see a reference number.
@@ -58,10 +58,10 @@ npm run dev       # site + back end at http://localhost:8888
 Locally the dashboard password is `dev-password-123` and data is kept in `.local-data/` (never uploaded).
 
 ## 7. Privacy and safety notes
-- Phone numbers, names and reasons are personal health-related data. Keep `NOTIFY_DETAIL=minimal` unless the hospital decides otherwise, and keep the dashboard password private (change it when a staff member leaves).
+- Phone numbers, names and reasons are personal health-related data. Keep `NOTIFY_DETAIL=minimal` unless the clinic decides otherwise, and keep the dashboard password private (change it when a staff member leaves).
 - The server stores a salted hash of the visitor's connection address (for spam limits), never the raw address.
 - Patients must tick a consent box; the time of consent is stored with the request.
-- Before launch the hospital must fill in the two `[EDIT BEFORE DELIVERY]` lines in `privacy.html` (which alerts are on, and how long requests are kept) and have the policy reviewed.
+- Before launch the clinic must fill in the two `[EDIT BEFORE DELIVERY]` lines in `privacy.html` (which alerts are on, and how long requests are kept) and have the policy reviewed.
 - To delete one patient's data on request: dashboard > open the request > Delete.
 
 ## 8. Limits and next steps

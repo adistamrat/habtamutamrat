@@ -1,5 +1,5 @@
 /* ================= SITE SETTINGS (edit these two lines) ================= */
-// Replace with the hospital's real numbers: international format, digits only after "+" / no "+" for WhatsApp.
+// Replace with the clinic's real numbers: international format, digits only after "+" / no "+" for WhatsApp.
 const SITE = { phone: '+251912243888', whatsapp: '251912243888' };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -143,14 +143,14 @@ function handleSwipe() {
 /* ================= 3D PHOTO CAROUSEL ================= */
 const carousel = document.getElementById("carousel");
 if (carousel) {
-    const images = []; // gallery photos: add real, authorized hospital photos here
+    const images = []; // gallery photos: add real, authorized clinic photos here
     const count = images.length;
     const radius = 550;
 
     images.forEach((src, i) => {
         const img = document.createElement("img");
         img.src = src;
-        img.alt = "Dr. Habtamu Hospital gallery photo";
+        img.alt = "Dr. Habtamu Clinic gallery photo";
         img.loading = "lazy";
         img.decoding = "async";
         const angle = (360 / count) * i;

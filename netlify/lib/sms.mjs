@@ -2,7 +2,7 @@ import { env } from './config.mjs';
 import { todayEAT } from './validate.mjs';
 
 /**
- * SMS TO PATIENTS: prepared, but OFF until the hospital chooses a paid provider.
+ * SMS TO PATIENTS: prepared, but OFF until the clinic chooses a paid provider.
  *   SMS_MODE     off (default) | queue (staff approve every message) | auto (sent without approval)
  *   SMS_PROVIDER none (default) | log (dry run, sends nothing) | http (any provider with a simple web API)
  * Patients are only messaged if they ticked the SMS box on the appointment form.
@@ -16,11 +16,11 @@ const MAX_PER_REQUEST = 6;
 const DOCTOR = { 'dr-habtamu': 'Dr. Habtamu Tamrat Derilo', 'dr-matiyas': 'Dr. Matiyas Seid', 'dr-yonatan': 'Dr. Yonatan Gebre' };
 const T = {
   en: {
-    received: 'Dr. Habtamu Hospital: we received your request {ref}. It is not confirmed yet. We will contact you to confirm a date and time.',
-    confirmed: 'Dr. Habtamu Hospital: your appointment is confirmed for {date} at {time}{doctor}. Ref {ref}. To change it call {phone}.',
-    rescheduled: 'Dr. Habtamu Hospital: your appointment {ref} is moved to {date} at {time}{doctor}. To change it call {phone}.',
-    cancelled: 'Dr. Habtamu Hospital: your appointment {ref} is cancelled. To book again call {phone}.',
-    reminder: 'Dr. Habtamu Hospital: reminder of your appointment tomorrow, {date} at {time}{doctor}. Ref {ref}. Call {phone} if you cannot come.',
+    received: 'Dr. Habtamu Clinic: we received your request {ref}. It is not confirmed yet. We will contact you to confirm a date and time.',
+    confirmed: 'Dr. Habtamu Clinic: your appointment is confirmed for {date} at {time}{doctor}. Ref {ref}. To change it call {phone}.',
+    rescheduled: 'Dr. Habtamu Clinic: your appointment {ref} is moved to {date} at {time}{doctor}. To change it call {phone}.',
+    cancelled: 'Dr. Habtamu Clinic: your appointment {ref} is cancelled. To book again call {phone}.',
+    reminder: 'Dr. Habtamu Clinic: reminder of your appointment tomorrow, {date} at {time}{doctor}. Ref {ref}. Call {phone} if you cannot come.',
     withDoctor: ' with {name}',
   },
   am: {
@@ -39,7 +39,7 @@ export function buildText(rec, event) {
   const sl = rec.request?.slot;
   const time = sl?.time || ({ morning: lang === 'am' ? 'ጠዋት' : 'the morning', afternoon: lang === 'am' ? 'ከሰዓት' : 'the afternoon' })[rec.request?.preferredTime] || '';
   const doc = DOCTOR[rec.request?.targetDoctor] ? fill(t.withDoctor, { name: DOCTOR[rec.request.targetDoctor] }) : '';
-  return fill(t[event], { ref: rec.id, date: rec.request?.appointmentDate || '', time, doctor: doc, phone: env('HOSPITAL_PHONE', '+251 912 243 888') });
+  return fill(t[event], { ref: rec.id, date: rec.request?.appointmentDate || '', time, doctor: doc, phone: env('CLINIC_PHONE', '+251 912 243 888') });
 }
 
 /* ---- how many messages (and so how much it costs) ---- */

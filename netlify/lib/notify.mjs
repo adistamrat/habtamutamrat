@@ -24,7 +24,7 @@ async function post(fetchImpl, url, init) {
 /** Sends the optional staff alerts. Never throws: a failed alert must not lose the request. */
 export async function notify(rec, { fetchImpl = fetch } = {}) {
   const out = { telegram: 'skipped', email: 'skipped' };
-  const full = env('NOTIFY_DETAIL', 'minimal') === 'full'; // minimal = no patient details leave the hospital's own dashboard
+  const full = env('NOTIFY_DETAIL', 'minimal') === 'full'; // minimal = no patient details leave the clinic's own dashboard
   const text = buildMessage(rec, full);
   const jobs = [];
 
@@ -41,7 +41,7 @@ export async function notify(rec, { fetchImpl = fetch } = {}) {
     jobs.push(post(fetchImpl, 'https://api.resend.com/emails', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
       body: JSON.stringify({
-        from: env('NOTIFY_EMAIL_FROM', 'Dr. Habtamu Hospital <onboarding@resend.dev>'),
+        from: env('NOTIFY_EMAIL_FROM', 'Dr. Habtamu Clinic <onboarding@resend.dev>'),
         to: to.split(',').map(s => s.trim()).filter(Boolean),
         subject: rec.type === 'appointment' ? `New appointment request ${rec.id}` : `New website message ${rec.id}`,
         text,

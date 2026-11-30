@@ -1,4 +1,4 @@
-# Dr. Habtamu Hospital: launch checklist (final update)
+# Dr. Habtamu Clinic: launch checklist (final update)
 
 ## Done in this update
 - Location is Hossana everywhere (titles, headings, footers, contact, map, search data).
@@ -10,7 +10,7 @@
 - Logo (your 19163.png) is in every header and footer, in the favicon / browser tab icon, the phone home-screen icon, the share image and Google's site data. Cleaned to a transparent background; files: `images/logo.webp`, `images/logo-512.png`, `favicon.ico`, `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png`. To change it later, replace those files and keep the same names.
 - Facts about Dr. Habtamu were checked against his own article in ESOT Magazine Vol. 9 (2020-21). Unsupported claims were removed: "15+ years", "20,000+ patients", "5,000+ surgeries", "99.2%", "98% satisfaction", the invented timeline, the invented fellowship, the insurance partner names, the sample patient review, and the EMA / Accreditation Board affiliations.
 
-## The hospital must confirm before launch
+## The clinic must confirm before launch
 1. "24/7 emergency" wording (banner, contact page, stats).
 2. "Ministry of Health Licensed / FMOH Licensed Facility" badges: add the licence number or remove.
 3. Equipment shown on Home (digital X-ray, ultrasound, operating theaters).
